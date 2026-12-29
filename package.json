@@ -1,0 +1,24 @@
+{
+  "name": "filekong",
+  "productName": "FileKong",
+  "version": "0.4.0",
+  "description": "서버 A, 서버 B, 내 컴퓨터 사이에서 SFTP로 파일을 옮기는 데스크톱 앱",
+  "author": "FileKong",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist": "electron-builder --mac dmg --publish never"
+  },
+  "dependencies": { "ssh2": "2.0.0" },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0" },
+  "build": {
+    "appId": "local.filekong.app",
+    "npmRebuild": false,
+    "files": ["src/**/*", "package.json"],
+    "mac": { "category": "public.app-category.utilities", "identity": "-", "hardenedRuntime": false },
+    "win": { "target": "nsis" },
+    "linux": { "target": "AppImage", "category": "Utility" }
+  }
+}
